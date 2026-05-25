@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Eternal Happiness</title>
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+    }
+
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background-image: url('fundal-casa-poiana-capita.jpg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.45);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* MENIU ELEGANT SUS */
+    .top-menu {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 12px 0;
+      background: rgba(255,255,255,0.55);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(0,0,0,0.1);
+      z-index: 50;
+    }
+
+    .top-menu ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    .top-menu ul li a {
+      text-decoration: none;
+      font-size: 18px;
+      color: #5a3e1b;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: 0.3s;
+    }
+
+    .top-menu ul li a:hover {
+      color: #a06b2c;
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+
+    /* Ecran alegere rol */
+    #role-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .role-box {
+      background: rgba(255,255,255,0.75);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid #d4c29c;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .role-btn {
+      display: block;
+      width: 220px;
+      margin: 12px auto;
+      padding: 14px;
+      background: #7a5c2e;
+      color: white;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+    }
+
+    /* Ecran parolă admin */
+    #auth-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(255,255,255,0.35);
+      backdrop-filter: blur(10px);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      z-index: 9;
+    }
+
+    .auth-box {
+      background: rgba(255,255,255,0.75);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      border: 2px solid #d4c29c;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .auth-input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: 1px solid #b8a98a;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+
+    /* Structura paginii */
+    .page-wrapper {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      z-index: 1;
+    }
+
+    .side-band {
+      width: 20mm;
+      min-width: 20mm;
+      background-image: url('motive-traditionale-vertical.png');
+      background-repeat: repeat-y;
+      background-size: cover;
+    }
+
+    .content {
+      flex: 1;
+      padding: 30px 5vw;
+      margin-top: 70px; /* IMPORTANT pentru meniu */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 42px;
+      font-weight: bold;
+      color: #5a3e1b;
+      margin-top: 25px;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 600;
+      color: #7a5c2e;
+      margin-top: -10px;
+      margin-bottom: 10px;
+      letter-spacing: 1.2px;
+      opacity: 0.95;
+    }
+
+    .subtitle-ornament {
+      width: 160px;
+      height: 14px;
+      margin: 0 auto 25px auto;
+      background-image: url('ornament-traditional.png');
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+      opacity: 0.9;
+    }
+
+    .content-inner {
+      max-width: 900px;
+      background: rgba(255,255,255,0.8);
+      backdrop-filter: blur(6px);
+      border-radius: 16px;
+      padding: 30px 25px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    }
+
+    /* Slideshow pentru DELEGATES */
+    #slideshow {
+      max-width: 900px;
+      margin: 30px auto;
+      border-radius: 20px;
+      overflow: hidden;
+      display: none;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      opacity: 0;
+      transition: opacity 1.5s ease-in-out;
+    }
+
+    .slide.show {
+      opacity: 1;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: black;
+      cursor: pointer;
+    }
+
+    /* Panou admin */
+    #admin-panel {
+      display: none;
+      margin-top: 30px;
+      max-width: 900px;
+      background: rgba(255,255,255,0.85);
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid #d4c29c;
+    }
+
+    /* Galerie ADMIN – 50 poziții */
+    #admin-gallery {
+      display: none;
+      margin-top: 40px;
+      max-width: 900px;
+      background: rgba(255,255,255,0.85);
+      padding: 25px;
+      border-radius: 16px;
+      border: 2px solid #d4c29c;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .gallery-slot {
+      width: 100%;
+      padding-bottom: 100%;
+      background: rgba(240,240,240,0.9);
+      border: 1px solid #c9b89a;
+      border-radius: 10px;
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .gallery-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 768px) {
+      .side-band { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="bg-overlay"></div>
+
+  <!-- MENIU SUS -->
+  <nav class="top-menu">
+    <ul>
+      <li><a href="#">Acasă</a></li>
+      <li><a href="#slideshow">Slideshow</a></li>
+      <li><a href="#admin-panel">Admin</a></li>
+      <li><a href="#admin-gallery">Galerie</a></li>
+    </ul>
+  </nav>
+  <!-- Ecran alegere rol -->
+  <div id="role-screen">
+    <div class="role-box">
+      <h2>Alege tipul de acces</h2>
+      <button class="role-btn" onclick="enterDelegates()">DELEGATES</button>
+      <button class="role-btn" onclick="showAdminLogin()">ADMIN</button>
+    </div>
+  </div>
+
+  <!-- Ecran parolă admin -->
+  <div id="auth-screen">
+    <div class="auth-box">
+      <h2>Acces ADMIN</h2>
+      <input type="password" id="password" class="auth-input" placeholder="Parola">
+      <button class="role-btn" onclick="checkPassword()">Intră</button>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="side-band"></div>
+
+    <main class="content">
+      <h1 class="page-title">Eternal Happiness</h1>
+      <h2 class="subtitle">Congregation SIBIU SUD</h2>
+      <div class="subtitle-ornament"></div>
+
+      <!-- Slideshow DOAR pentru DELEGATES -->
+      <div id="slideshow"></div>
+
+      <div class="content-inner">
+        <p>
+          DELEGATES pot vizualiza slideshow-ul în mod complet, inclusiv pe tot ecranul.<br>
+          ADMIN poate încărca, ordona și gestiona imaginile din galerie.
+        </p>
+      </div>
+
+      <!-- Panou ADMIN -->
+      <div id="admin-panel">
+        <h2>Panou Administrator</h2>
+        <p>Încarcă imagini pentru slideshow-ul DELEGATES:</p>
+        <input type="file" id="imageUpload" multiple>
+        <button onclick="uploadImages()">Încarcă imaginile</button>
+      </div>
+
+      <!-- Galerie ADMIN – 50 poziții -->
+      <div id="admin-gallery">
+        <h2>Galerie ADMIN (50 poziții)</h2>
+        <p>Apasă pe un pătrat pentru a încărca o poză. Poți reordona prin drag & drop.</p>
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </main>
+
+    <div class="side-band"></div>
+  </div>
+<script>
+/* ------------------------------
+   SISTEM ROLURI
+--------------------------------*/
+
+function enterDelegates() {
+    document.getElementById("role-screen").style.display = "none";
+    document.getElementById("slideshow").style.display = "block";
+    loadImagesFromStorage();
+    startSlideshow();
+}
+
+function showAdminLogin() {
+    document.getElementById("auth-screen").style.display = "flex";
+}
+
+function checkPassword() {
+    const pass = document.getElementById("password").value;
+    if (pass === "2026") {
+        document.getElementById("auth-screen").style.display = "none";
+        document.getElementById("role-screen").style.display = "none";
+        document.getElementById("admin-panel").style.display = "block";
+        document.getElementById("admin-gallery").style.display = "block";
+        createAdminGallery();
+        loadGalleryFromStorage();
+    } else {
+        alert("Parolă greșită");
+    }
+}
+
+/* ------------------------------
+   SLIDESHOW DELEGATES
+--------------------------------*/
+
+let images = [];
+let slideIndex = 0;
+
+function loadImagesFromStorage() {
+    const saved = localStorage.getItem("slideshowImages");
+    if (saved) images = JSON.parse(saved);
+}
+
+function saveImagesToStorage() {
+    localStorage.setItem("slideshowImages", JSON.stringify(images));
+}
+
+function startSlideshow() {
+    const container = document.getElementById("slideshow");
+    container.innerHTML = "";
+
+    images.forEach(src => {
+        const slide = document.createElement("div");
+        slide.classList.add("slide");
+
+        const img = document.createElement("img");
+        img.src = src;
+        img.onclick = () => toggleFullscreen(img);
+
+        slide.appendChild(img);
+        container.appendChild(slide);
+    });
+
+    showSlides();
+}
+
+function showSlides() {
+    let slides = document.getElementsByClassName("slide");
+
+    for (let s of slides) s.classList.remove("show");
+
+    slideIndex++;
+    if (slideIndex > slides.length) slideIndex = 1;
+
+    if (slides.length > 0) slides[slideIndex - 1].classList.add("show");
+
+    setTimeout(showSlides, 3500);
+}
+
+/* ------------------------------
+   FULLSCREEN LA CLICK
+--------------------------------*/
+
+function toggleFullscreen(img) {
+    if (!document.fullscreenElement) {
+        img.requestFullscreen();
+    } else {
+        document.exitFullscreen();
+    }
+}
+
+/* ------------------------------
+   ÎNCĂRCARE IMAGINI ADMIN
+--------------------------------*/
+
+function uploadImages() {
+    const files = document.getElementById("imageUpload").files;
+
+    for (let file of files) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            images.push(e.target.result);
+            saveImagesToStorage();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    alert("Imaginile au fost încărcate.");
+}
+
+/* ------------------------------
+   GALERIE ADMIN – 50 SLOTURI
+--------------------------------*/
+
+let galleryImages = Array(50).fill(null);
+
+function createAdminGallery() {
+    const grid = document.getElementById("galleryGrid");
+    grid.innerHTML = "";
+
+    for (let i = 0; i < 50; i++) {
+        const slot = document.createElement("div");
+        slot.classList.add("gallery-slot");
+        slot.dataset.index = i;
+
+        slot.onclick = () => uploadSingleImage(i);
+
+        slot.draggable = true;
+        slot.ondragstart = dragStart;
+        slot.ondragover = dragOver;
+        slot.ondrop = dropImage;
+
+        grid.appendChild(slot);
+    }
+}
+
+function uploadSingleImage(index) {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = "image/*";
+
+    input.onchange = function () {
+        const file = input.files[0];
+        const reader = new FileReader();
+
+        reader.onload = function (e) {
+            galleryImages[index] = e.target.result;
+            saveGalleryToStorage();
+            renderGallery();
+        };
+
+        reader.readAsDataURL(file);
+    };
+
+    input.click();
+}
+
+function renderGallery() {
+    const grid = document.getElementById("galleryGrid");
+
+    for (let i = 0; i < 50; i++) {
+        const slot = grid.children[i];
+        slot.innerHTML = "";
+
+        if (galleryImages[i]) {
+            const img = document.createElement("img");
+            img.src = galleryImages[i];
+            slot.appendChild(img);
+
+            const del = document.createElement("div");
+            del.innerHTML = "✖";
+            del.style.position = "absolute";
+            del.style.top = "4px";
+            del.style.right = "6px";
+            del.style.color = "white";
+            del.style.background = "rgba(0,0,0,0.5)";
+            del.style.padding = "2px 6px";
+            del.style.borderRadius = "6px";
+            del.style.cursor = "pointer";
+            del.onclick = (ev) => {
+                ev.stopPropagation();
+                galleryImages[i] = null;
+                saveGalleryToStorage();
+                renderGallery();
+            };
+
+            slot.appendChild(del);
+        }
+    }
+}
+
+/* ------------------------------
+   DRAG & DROP REORDONARE
+--------------------------------*/
+
+let draggedIndex = null;
+
+function dragStart(e) {
+    draggedIndex = this.dataset.index;
+}
+
+function dragOver(e) {
+    e.preventDefault();
+}
+
+function dropImage(e) {
+    const targetIndex = this.dataset.index;
+
+    const temp = galleryImages[draggedIndex];
+    galleryImages[draggedIndex] = galleryImages[targetIndex];
+    galleryImages[targetIndex] = temp;
+
+    saveGalleryToStorage();
+    renderGallery();
+}
+
+/* ------------------------------
+   SALVARE PERMANENTĂ
+--------------------------------*/
+
+function saveGalleryToStorage() {
+    localStorage.setItem("adminGallery", JSON.stringify(galleryImages));
+}
+
+function loadGalleryFromStorage() {
+    const saved = localStorage.getItem("adminGallery");
+    if (saved) {
+        galleryImages = JSON.parse(saved);
+        renderGallery();
+    }
+}
+
+/* ------------------------------
+   PROTECȚII ANTI-DOWNLOAD
+--------------------------------*/
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+
+document.addEventListener("keydown", function(e) {
+    if (e.key === "PrintScreen") {
+        alert("Captura de ecran este dezactivată.");
+    }
+    if (e.ctrlKey && (e.key === "s" || e.key === "p" || e.key === "u")) {
+        e.preventDefault();
+    }
+});
+</script>
+
+</body>
+</html>
